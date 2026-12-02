@@ -21,6 +21,7 @@ export const conferenceInfo = {
   phones: ['+91-731-3111500', '+91-731-3111501'],
   email: 'ic4@medicaps.ac.in',
   registrationPaymentUrl: 'https://medicaps.pod.ai/d/kiNdHC/miscellaneous-payments/?display=outsider',
+  registrationFormUrl: 'https://forms.gle/C6AhT5UPTw1x6NQN8',
   ieeeRecordNumber: '73190',
   ieeeConferenceRecord: 'IEEE Conference Record: 73190',
   ieeeRecordUrl: 'https://conferences.ieee.org/conferences_events/conferences/search?q=2027%203rd%20International%20Conference%20on%20Computer,%20Communication%20and%20Control%20(IC4)&virtualflag=B&virtualConfReadOnly=N',
@@ -339,6 +340,9 @@ export const internationalAdvisoryCommittee2 = [
   'Prof. (Dr.) R.B. Data, Professor, NIT Hamirpur',
   'Dr. Anurag Surana, Sr. GM Manager, PATH Mitra Indore',
   'Er. Rahul Goel, Zonal head & Vice president, Ultratech Cement Ltd',
+  'Dr. Krishan Berwal, MCTE, Mhow',
+  'Dr. Gaurav Sharma, MCTE, Mhow',
+  'Mr. Suresh Babu Narra, NXT Automate LLC, USA',
 ];
 
 // ──────────────────────────────────────────────

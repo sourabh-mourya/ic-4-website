@@ -13,11 +13,27 @@ import {
   internationalAdvisoryCommittee2,
 } from '../../data/data'
 
+const formatMemberParts = (entry) => entry.split(',', 3).map((part) => part.trim())
+
+const CommitteeTextList = ({ members, small = false, className = 'committee-list' }) => (
+  <div className={className}>
+    {members.map((element, index) => {
+      const [name, roleOrOrg, location] = formatMemberParts(element)
+      return (
+        <p
+          className={`committee-list-item${small ? ' committee-list-item--sm' : ''}`}
+          key={`${element}-${index}`}
+        >
+          <span className="committee-name-highlight">{name}</span>
+          {roleOrOrg ? `, ${roleOrOrg}` : ''}
+          {location ? `, ${location}` : ''}
+        </p>
+      )
+    })}
+  </div>
+)
+
 const ProgrameComitte = memo(() => {
-  const doMyTask = (word) => {
-    let arr = word.split(',', 3)
-    return arr
-  }
 
   return (
     <>
@@ -84,28 +100,12 @@ const ProgrameComitte = memo(() => {
               <div className="committee-text-left">
                 <div className="committee-subsection">
                   <h3 className="committee-sub-title">Program Chair</h3>
-                  <div className="committee-list">
-                    {programChair.map((element) => (
-                      <p className="committee-list-item" key={element}>
-                        <span className="committee-name-highlight">{doMyTask(element)[0]}</span>
-                        {doMyTask(element)[1] ? `, ${doMyTask(element)[1]}` : ''}
-                        {doMyTask(element)[2] ? ` ${doMyTask(element)[2]}` : ''}
-                      </p>
-                    ))}
-                  </div>
+                  <CommitteeTextList members={programChair} />
                 </div>
 
                 <div className="committee-subsection">
                   <h3 className="committee-sub-title">Working Committee</h3>
-                  <div className="committee-working-grid">
-                    {workingCommittee.map((element) => (
-                      <p className="committee-list-item committee-list-item--sm" key={element}>
-                        <span className="committee-name-highlight">{doMyTask(element)[0]}</span>
-                        {doMyTask(element)[1] ? `, ${doMyTask(element)[1]}` : ''}
-                        {doMyTask(element)[2] ? ` ${doMyTask(element)[2]}` : ''}
-                      </p>
-                    ))}
-                  </div>
+                  <CommitteeTextList members={workingCommittee} className="committee-working-grid" small />
                 </div>
               </div>
 
@@ -113,24 +113,8 @@ const ProgrameComitte = memo(() => {
               <div className="committee-text-right">
                 <h3 className="committee-sub-title">International Advisory Committee</h3>
                 <div className="committee-advisory-grid">
-                  <div className="committee-list">
-                    {internationalAdvisoryCommittee1.map((element) => (
-                      <p className="committee-list-item committee-list-item--sm" key={element}>
-                        <span className="committee-name-highlight">{doMyTask(element)[0]}</span>
-                        {doMyTask(element)[1] ? `, ${doMyTask(element)[1]}` : ''}
-                        {doMyTask(element)[2] ? ` ${doMyTask(element)[2]}` : ''}
-                      </p>
-                    ))}
-                  </div>
-                  <div className="committee-list">
-                    {internationalAdvisoryCommittee2.map((element) => (
-                      <p className="committee-list-item committee-list-item--sm" key={element}>
-                        <span className="committee-name-highlight">{doMyTask(element)[0]}</span>
-                        {doMyTask(element)[1] ? `, ${doMyTask(element)[1]}` : ''}
-                        {doMyTask(element)[2] ? ` ${doMyTask(element)[2]}` : ''}
-                      </p>
-                    ))}
-                  </div>
+                  <CommitteeTextList members={internationalAdvisoryCommittee1} small />
+                  <CommitteeTextList members={internationalAdvisoryCommittee2} small />
                 </div>
               </div>
 

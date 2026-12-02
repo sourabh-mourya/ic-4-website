@@ -10,6 +10,38 @@ import { registrationFees, attendeeRegistrationFees } from '../../data/data'
 import { CONFIG } from '../../constants/config'
 import { useRegistration } from '../../context'
 
+function RegistrationActions({ onDisabledClick }) {
+    const getLinkProps = (url) =>
+        CONFIG.REGISTRATION_ENABLED
+            ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+            : { href: "#", onClick: onDisabledClick };
+
+    return (
+        <div className="reg-actions-block">
+            <div className="reg-cta-wrapper">
+                <a {...getLinkProps(CONFIG.REGISTRATION_PAYMENT_URL)}>
+                    <button className="page-btn page-btn--primary reg-pay-btn">
+                        <i className="fa-solid fa-credit-card" />
+                        Pay for Registration
+                    </button>
+                </a>
+                <a {...getLinkProps(CONFIG.REGISTRATION_FORM_URL)}>
+                    <button className="page-btn page-btn--navy reg-pay-btn">
+                        <i className="fa-solid fa-file-pen" />
+                        Register here after making Payment
+                    </button>
+                </a>
+            </div>
+            <p className="reg-post-payment-note">
+                <i className="fa-solid fa-circle-info" />
+                <span>
+                    <strong>Important:</strong> After making payment, you need to fill out the Google Form using the <strong>Register here after making Payment</strong> link above to complete your registration.
+                </span>
+            </p>
+        </div>
+    );
+}
+
 function Register() {
     const { setIsRegModalOpen } = useRegistration();
 
@@ -27,7 +59,7 @@ function Register() {
             <PageHeader
                 eyebrow="Attend & Present"
                 title="Registration & Fees"
-                desc="Review registration charges, verify key deadlines, and complete your payment through the official portal."
+                desc="Review registration charges, verify key deadlines, pay for registration, and complete the Google Form after making payment."
             />
 
             <div className="page-body">
@@ -67,19 +99,8 @@ function Register() {
                             </table>
                         </div>
 
-                        {/* CTA button */}
-                        <div className="reg-cta-wrapper">
-                            <a 
-                                href={CONFIG.REGISTRATION_ENABLED ? CONFIG.REGISTRATION_PAYMENT_URL : "#"} 
-                                target={CONFIG.REGISTRATION_ENABLED ? "_blank" : undefined} 
-                                rel={CONFIG.REGISTRATION_ENABLED ? "noopener noreferrer" : undefined}
-                                onClick={handlePaymentClick}
-                            >
-                                <button className="page-btn page-btn--primary reg-pay-btn">
-                                    Register & Pay Here
-                                </button>
-                            </a>
-                        </div>
+                        {/* CTA buttons */}
+                        <RegistrationActions onDisabledClick={handlePaymentClick} />
                     </div>
 
                     {/* Registration for Attendees */}
@@ -111,19 +132,8 @@ function Register() {
                             </table>
                         </div>
 
-                        {/* CTA button */}
-                        <div className="reg-cta-wrapper">
-                            <a 
-                                href={CONFIG.REGISTRATION_ENABLED ? CONFIG.REGISTRATION_PAYMENT_URL : "#"} 
-                                target={CONFIG.REGISTRATION_ENABLED ? "_blank" : undefined} 
-                                rel={CONFIG.REGISTRATION_ENABLED ? "noopener noreferrer" : undefined}
-                                onClick={handlePaymentClick}
-                            >
-                                <button className="page-btn page-btn--primary reg-pay-btn">
-                                    Register & Pay Here
-                                </button>
-                            </a>
-                        </div>
+                        {/* CTA buttons */}
+                        <RegistrationActions onDisabledClick={handlePaymentClick} />
                     </div>
 
                     {/* Payment Details Container */}
@@ -155,7 +165,28 @@ function Register() {
                                             rel={CONFIG.REGISTRATION_ENABLED ? "noopener noreferrer" : undefined}
                                             onClick={handlePaymentClick}
                                         >
-                                            Medicaps Miscellaneous Portal
+                                            Pay for Registration — Medicaps Miscellaneous Portal
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="reg-alert-box reg-post-payment-alert">
+                                    <div className="reg-alert-icon">
+                                        <i className="fa-solid fa-clipboard-check"></i>
+                                    </div>
+                                    <div className="reg-alert-content">
+                                        <h4 className="reg-alert-title font-heading">After Payment: Complete Google Form</h4>
+                                        <p className="reg-alert-desc">
+                                            After making payment (via the online portal or UPI QR code), you need to fill out the Google Form to complete your registration.
+                                        </p>
+                                        <a
+                                            href={CONFIG.REGISTRATION_ENABLED ? CONFIG.REGISTRATION_FORM_URL : "#"}
+                                            className="gateway-link reg-alert-link"
+                                            target={CONFIG.REGISTRATION_ENABLED ? "_blank" : undefined}
+                                            rel={CONFIG.REGISTRATION_ENABLED ? "noopener noreferrer" : undefined}
+                                            onClick={handlePaymentClick}
+                                        >
+                                            Register here after making Payment <i className="fa-solid fa-arrow-up-right-from-square" />
                                         </a>
                                     </div>
                                 </div>

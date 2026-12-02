@@ -8,6 +8,7 @@ export const CONFIG = {
   siteUrl: 'https://ic4.medicaps.ac.in',
   REGISTRATION_ENABLED: true,
   REGISTRATION_PAYMENT_URL: 'https://medicaps.pod.ai/d/kiNdHC/miscellaneous-payments/?display=outsider',
+  REGISTRATION_FORM_URL: 'https://forms.gle/C6AhT5UPTw1x6NQN8',
   CMT_PORTAL_ENABLED: true,
   BROCHURE_DOWNLOAD_ENABLED: true,
   year: '2026',
